@@ -12,6 +12,9 @@ services:
 
   admin:
     container_name: admin
+    # 默认不启动（space 同），需要时用 docker compose --profile extra up -d 一起启动
+    profiles:
+      - extra
     build:
       context: .
       dockerfile: ./apps/admin/Dockerfile.admin
@@ -24,6 +27,8 @@ services:
 
   space:
     container_name: space
+    profiles:
+      - extra
     build:
       context: .
       dockerfile: ./apps/space/Dockerfile.space
@@ -167,8 +172,6 @@ services:
     depends_on:
       - web
       - api
-      - space
-      - admin
 
 volumes:
   pgdata:
